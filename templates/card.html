@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>{{ post.id }}</title>
+<style>
+@font-face { font-family: Manrope; src: url('{{ fonts }}/manrope-latin-variable.woff2'); font-weight: 400 800; }
+@font-face { font-family: DM; src: url('{{ fonts }}/dm-sans-latin-variable.woff2'); font-weight: 400 700; }
+:root {
+  --deep: #123f43; --deeper: #0d2e31; --ink: #f2f7f4; --muted: #b9d3cf;
+  --accent: #ff5a1f; --accent-soft: #ff7a45; --lime: #dcebba; --rule: #2a5d61;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: {{ w }}px; height: {{ h }}px; overflow: hidden; }
+body { background: var(--deep); color: var(--ink); font-family: DM, sans-serif; position: relative; }
+
+.brand { display: flex; align-items: center; gap: 16px; font: 800 {{ 40 * s }}px Manrope, sans-serif; letter-spacing: -1.5px; }
+.mark { width: {{ 60 * s }}px; height: {{ 60 * s }}px; border-radius: {{ 15 * s }}px; background: var(--lime); color: var(--deeper); display: grid; place-items: center; }
+.mark svg { width: 68%; height: 68%; }
+.eyebrow { font: 700 {{ 22 * s }}px DM, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-soft); margin-bottom: {{ 22 * s }}px; }
+h1 { font: 750 {{ hsize * s }}px/1.08 Manrope, sans-serif; letter-spacing: -2px; white-space: pre-line; }
+.stat { font: 800 {{ ssize * s }}px/1 Manrope, sans-serif; letter-spacing: -4px; color: var(--accent); margin-bottom: {{ 18 * s }}px; white-space: nowrap; }
+.body { font: 450 {{ 28 * s }}px/1.45 DM, sans-serif; color: var(--muted); margin-top: {{ 26 * s }}px; max-width: 30ch; }
+.url { font: 700 {{ 28 * s }}px DM, sans-serif; color: var(--lime); letter-spacing: .5px; }
+.credit { font: 400 {{ 15 * s }}px DM, sans-serif; color: rgba(255,255,255,.75); }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: {{ 14 * s }}px; background: linear-gradient(90deg, var(--accent) 0 34%, var(--lime) 34% 67%, var(--accent-soft) 67%); }
+.photo { background-size: cover; background-position: center; position: absolute; }
+.photo .credit { position: absolute; right: 18px; bottom: 16px; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+
+{% if wide %}
+/* X: 1600 x 900 */
+.text { position: absolute; left: 90px; top: 80px; bottom: 80px; width: {{ 840 if post.layout == 'photo' else 1300 }}px; display: flex; flex-direction: column; }
+.main { margin-top: auto; margin-bottom: auto; }
+.foot { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.photo { right: 0; top: 0; bottom: 0; width: 640px; }
+{% else %}
+/* Instagram and Facebook: 1080 x 1350 */
+.text { position: absolute; left: 80px; right: 80px; top: {{ 620 if post.layout == 'photo' else 90 }}px; bottom: 90px; display: flex; flex-direction: column; }
+.main { margin-top: {{ '40px' if post.layout == 'photo' else 'auto' }}; margin-bottom: auto; }
+.foot { display: flex; align-items: center; justify-content: space-between; }
+.photo { left: 0; right: 0; top: 0; height: 600px; }
+{% endif %}
+</style>
+<body>
+{% if post.layout == 'photo' %}
+<div class="photo" style="background-image:url('{{ photo_url }}');background-position:{{ post.focus or 'center' }} center"><span class="credit">{{ credit }}</span></div>
+{% endif %}
+<div class="text">
+  {% if not wide or post.layout != 'photo' %}{% if post.layout != 'photo' %}
+  <div class="brand"><span class="mark">{{ wind|safe }}</span>puddlerunner</div>
+  {% endif %}{% endif %}
+  {% if wide and post.layout == 'photo' %}
+  <div class="brand"><span class="mark">{{ wind|safe }}</span>puddlerunner</div>
+  {% endif %}
+  <div class="main">
+    <div class="eyebrow">{{ post.eyebrow }}</div>
+    {% if post.layout == 'stat' %}<div class="stat">{{ post.stat }}</div>{% endif %}
+    <h1>{{ headline }}</h1>
+    {% if post.body %}<p class="body">{{ post.body }}</p>{% endif %}
+  </div>
+  <div class="foot">
+    <span class="url">puddlerunner.com</span>
+    {% if not wide and post.layout == 'photo' %}<div class="brand" style="font-size:{{ 30 * s }}px"><span class="mark" style="width:{{ 46 * s }}px;height:{{ 46 * s }}px">{{ wind|safe }}</span>puddlerunner</div>{% endif %}
+  </div>
+</div>
+<div class="bar"></div>
+</body>
+</html>

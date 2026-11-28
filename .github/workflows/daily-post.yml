@@ -1,0 +1,74 @@
+name: Daily post
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: render and show the post without publishing"
+        type: boolean
+        default: true
+      post_id:
+        description: "Optional post id to publish (for example p05). Blank picks the next one."
+        type: string
+        default: ""
+  # Daily at 12:00 UTC (7 AM Eastern in winter). Enabled after the first test post is approved.
+  # schedule:
+  #   - cron: "0 12 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Check post bank
+        run: python scripts/check_posts.py
+
+      - name: Render and publish
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          if [ -n "${{ inputs.post_id }}" ]; then ARGS="$ARGS --post-id ${{ inputs.post_id }}"; fi
+          python scripts/run_daily.py $ARGS
+
+      - name: Keep the rendered images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: images-${{ github.run_number }}
+          path: out/*.jpg
+          if-no-files-found: ignore
+
+      - name: Record what was posted
+        if: success()
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "puddlerunner-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/
+            git commit -m "Log daily post"
+            git push
+          fi

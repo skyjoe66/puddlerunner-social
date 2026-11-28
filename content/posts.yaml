@@ -1,0 +1,304 @@
+# PuddleRunner daily post bank.
+# Each post renders to two images (X 1600x900, Instagram/Facebook 1080x1350)
+# and carries one caption per platform. Facts come from the published rules
+# in the PuddleRunner app (profiles.py and the /running-weather page).
+#
+# Fields
+#   id        stable key, used in UTM tags and the posted log
+#   pillar    product | science | habit | trust
+#   layout    photo | stat | tip
+#   photo     file in assets/photos (photo layout only)
+#   eyebrow   small label above the headline
+#   headline  large text on the image (use \n for a forced line break)
+#   body      one or two short sentences on the image
+#   stat      large figure (stat layout only)
+#   x         X post text; the tracked link is appended automatically
+#   caption   Instagram and Facebook caption; Facebook gets the link appended,
+#             Instagram gets "Link in bio" because links there are not clickable
+
+posts:
+  - id: p01
+    pillar: product
+    layout: photo
+    photo: hero-fog.jpg
+    focus: 68%
+    eyebrow: Meet PuddleRunner
+    headline: When is the best\ntime for my run?
+    body: Enter your location, distance and pace. PuddleRunner rates every 30-minute start against the forecast.
+    x: "When is the best time for my run today? PuddleRunner checks every forecast hour your run would touch and rates each 30-minute start: good, fair or poor. Free, no account."
+    caption: "When is the best time for my run today?\n\nPuddleRunner answers one question. Enter your location, distance and pace, and it checks every forecast hour your run would touch, then rates each 30-minute start as good, fair or poor.\n\nFree. No account. Works on any phone."
+
+  - id: p02
+    pillar: science
+    layout: stat
+    eyebrow: Running weather
+    stat: "40°F + rain"
+    headline: Can be harder than\n20°F and dry.
+    body: Cold, wet and windy together is the pattern behind most running hypothermia. PuddleRunner flags it on runs over an hour.
+    x: "40°F and raining can be riskier than 20°F and dry. Cold, wet and windy together is the classic running hypothermia pattern. PuddleRunner flags it before you head out."
+    caption: "40°F and raining can be riskier than 20°F and dry.\n\nCold rain soaks your layers, wind pulls the heat out, and a long run gives it time to add up. That combination is the pattern behind most running hypothermia.\n\nPuddleRunner checks temperature, rain and wind together for every hour of your run and flags it when all three line up."
+
+  - id: p03
+    pillar: product
+    layout: tip
+    eyebrow: Short days
+    headline: How many minutes of\nyour run are in the dark?
+    body: PuddleRunner computes sunrise and sunset for your location and tells you.
+    x: "Short days mean a lot of after-work runs finish in the dark. PuddleRunner computes local sunrise and sunset and tells you how many minutes of your run will be in the dark."
+    caption: "This time of year, the after-work run often ends in the dark.\n\nPuddleRunner computes sunrise and sunset for your exact location and tells you how many minutes of your run fall after dark, so you can start earlier, grab a headlamp, or pick a better route."
+
+  - id: p04
+    pillar: product
+    layout: photo
+    photo: run-overcast.jpg
+    eyebrow: Walkers welcome
+    headline: Not a runner?\nIt works for walks too.
+    body: Set a slower pace and PuddleRunner plans around the weather for your walk.
+    x: "PuddleRunner isn't just for runners. Set your pace to 18:00 per mile and it plans a walk the same way: every start time checked against heat, cold, wind, rain and daylight."
+    caption: "Not a runner? PuddleRunner works for walks too.\n\nSet a slower pace, like 18 minutes per mile, and it checks every possible start time against heat, cold, wind, rain and daylight for the full length of your walk."
+
+  - id: p05
+    pillar: science
+    layout: stat
+    eyebrow: Wind
+    stat: 20 mph
+    headline: Gusts this strong turn\na good run into a fair one.
+    body: At 30 mph gusts it rates the window poor. Waterfront routes get stricter limits.
+    x: "Wind matters more than most runners think. In PuddleRunner, gusts over 20 mph make a window fair and over 30 mph make it poor. Running by the water? Set your route as exposed and the limits get stricter."
+    caption: "Wind matters more than most runners think.\n\nIn PuddleRunner, gusts over 20 mph make a running window fair, and gusts over 30 mph make it poor. If your route runs along the water, set it as exposed and the limits get stricter."
+
+  - id: p06
+    pillar: trust
+    layout: tip
+    eyebrow: Privacy
+    headline: No account.\nNo stored location.
+    body: Your location never sits on our servers. Device coordinates are rounded to about 1 km before they leave your phone.
+    x: "PuddleRunner needs no account and never stores your location on its servers. If you tap Use my location, coordinates are rounded to about 1 km before they leave your phone."
+    caption: "PuddleRunner needs no account and never stores your location, postal code or coordinates on its servers.\n\nIf you tap Use my location, your coordinates are rounded to about 1 km before they ever leave your phone."
+
+  - id: p07
+    pillar: science
+    layout: photo
+    photo: run-snow.jpg
+    eyebrow: Footing
+    headline: Freezing rain is\nalways a no.
+    body: Freezing rain, sleet, ice pellets and heavy snow rate a window poor, whatever your settings.
+    x: "Some weather is a hard stop. Freezing rain, freezing drizzle, sleet, ice pellets and heavy snow always rate a PuddleRunner window poor. No setting turns ice into a go."
+    caption: "Some weather is a hard stop.\n\nFreezing rain, freezing drizzle, sleet, ice pellets and heavy snow always rate a PuddleRunner window poor. Your comfort settings can shift the fair lines, but they never override a hazard."
+
+  - id: p08
+    pillar: product
+    layout: tip
+    eyebrow: Plan ahead
+    headline: Which day this week\nis best for my long run?
+    body: Best day this week compares all seven days in one view.
+    x: "Planning a long run? PuddleRunner's Best day this week mode compares all seven days in one view and marks the best start on each."
+    caption: "Planning your long run?\n\nPuddleRunner's Best day this week mode compares all seven days side by side and marks the best start on each, so you can choose the day before you choose the time."
+
+  - id: p09
+    pillar: science
+    layout: stat
+    eyebrow: The sweet spot
+    stat: 45–55°F
+    headline: The temperature range\nPuddleRunner ranks highest.
+    body: Among windows with the same rating, the closest to this range rises to the top.
+    x: "PuddleRunner treats 45 to 55°F as the sweet spot for a run. When two start times share a rating, the one closer to that range ranks higher, along with dew point, wind, rain chance and darkness."
+    caption: "PuddleRunner treats 45 to 55°F as the sweet spot for a run.\n\nWhen two start times share the same rating, PuddleRunner ranks them by how close they come to that range, plus dew point, wind, gusts, rain chance and minutes of darkness. The best start rises to the top."
+
+  - id: p10
+    pillar: science
+    layout: photo
+    photo: run-rain.jpg
+    eyebrow: Thunder
+    headline: Thunder in the forecast?\nThat window is poor.
+    body: A chance of thunder rates a window poor. No preference changes that.
+    x: "If the forecast says thunder is possible during your run, PuddleRunner rates that window poor. The start-time strip shows you when the risk clears."
+    caption: "If thunder is possible during your run, PuddleRunner rates that window poor.\n\nNo comfort setting changes it. The good news: thunderstorms are often short, and the strip of start times shows you when the risk clears."
+
+  - id: p11
+    pillar: product
+    layout: tip
+    eyebrow: My comfort
+    headline: Run cold? Run hot?\nTell it.
+    body: Set heat tolerance, cold sensitivity, rain is fine, or prefer daylight. Hazards stay fixed.
+    x: "Everyone handles weather differently. In PuddleRunner's My comfort settings, set your heat tolerance, whether cold gets to you, whether rain is fine, or whether you'd rather run in daylight."
+    caption: "Everyone handles weather differently.\n\nOpen My comfort in PuddleRunner to set your heat tolerance, whether cold gets to you, whether rain is fine, and whether you'd rather run in daylight. These shift the fair lines and the ranking. Hazards like thunder and ice never move."
+
+  - id: p12
+    pillar: product
+    layout: tip
+    eyebrow: Calendar
+    headline: Found your window?\nPut it on the calendar.
+    body: Tap any start time, then Add to calendar.
+    x: "Found a good window? Tap the start time in PuddleRunner and choose Add to calendar. Your run is booked before the day fills up."
+    caption: "Found a good window?\n\nTap the start time in PuddleRunner and choose Add to calendar. Your run is booked before the day fills up."
+
+  - id: p13
+    pillar: product
+    layout: photo
+    photo: run-partly.jpg
+    eyebrow: Run together
+    headline: Share the plan with\nyour running partner.
+    body: Copy link to this plan sends the exact comparison you are looking at.
+    x: "Coordinating a group run? In PuddleRunner, Copy link to this plan sends your running partner the exact comparison you're looking at: same place, distance, pace and times."
+    caption: "Coordinating a group run?\n\nCopy link to this plan sends your running partner the exact comparison you're looking at, with the same place, distance, pace and times. No more back and forth about whether 7 or 9 looks better."
+
+  - id: p14
+    pillar: science
+    layout: stat
+    eyebrow: Long runs
+    stat: 90 min
+    headline: Past this, heat limits\ndrop by 5°F.
+    body: The longer you are out, the more heat and humidity add up.
+    x: "Heat builds over a long run. PuddleRunner lowers its heat and dew point limits by 5°F for runs over 90 minutes, so your long run gets a stricter check than your easy 3-miler."
+    caption: "Heat builds the longer you are out.\n\nPuddleRunner lowers its heat and dew point limits by 5°F for runs over 90 minutes, so your weekend long run gets a stricter check than an easy 3-miler."
+
+  - id: p15
+    pillar: science
+    layout: tip
+    eyebrow: Wind chill
+    headline: Check the feels-like,\nnot just the temperature.
+    body: A feels-like below 14°F makes a window fair. Below -18°F, it is poor.
+    x: "On a cold morning, the number to watch is feels-like, not the thermometer. PuddleRunner marks a window fair when wind chill drops below 14°F and poor below -18°F."
+    caption: "On a cold morning, the number to watch is the feels-like temperature.\n\nPuddleRunner marks a window fair when wind chill drops below 14°F and poor below -18°F, and its what to expect line suggests layers for the conditions."
+
+  - id: p16
+    pillar: science
+    layout: photo
+    photo: run-rain-night.jpg
+    eyebrow: Rain chance
+    headline: 30% chance of rain is\nnot a reason to skip.
+    body: PuddleRunner notes it. It only flags a window when rain is likely or will add up.
+    x: "A 30% chance of rain is not a reason to skip your run. PuddleRunner notes it, and only flags a window when rain is likely (70%) or the forecast amount would actually soak you."
+    caption: "A 30% chance of rain is not a reason to skip your run.\n\nPuddleRunner notes small chances so you're not surprised, and only rates a window fair when rain is likely or the forecast amount would actually soak you. If you like running in the rain, tell it under My comfort."
+
+  - id: p17
+    pillar: product
+    layout: tip
+    eyebrow: Every minute counts
+    headline: It checks your whole run,\nplus 15 minutes.
+    body: Not just the start. Every forecast hour your run touches, with a buffer.
+    x: "A forecast for 6 AM tells you little about 6:45. PuddleRunner checks every forecast hour your run touches, plus a 15-minute buffer, before it rates a start time."
+    caption: "A forecast for 6 AM tells you little about 6:45.\n\nPuddleRunner checks every forecast hour your run would touch, including a partial final hour and a 15-minute buffer, before it rates a start time."
+
+  - id: p18
+    pillar: product
+    layout: photo
+    photo: run-clear.jpg
+    eyebrow: Anywhere
+    headline: Running outside\nthe US? It works there too.
+    body: US forecasts come from the National Weather Service. Elsewhere, Open-Meteo model data.
+    x: "PuddleRunner works worldwide. US forecasts and alerts come from the National Weather Service; elsewhere it uses Open-Meteo model data and tells you to check your local weather authority."
+    caption: "PuddleRunner works worldwide.\n\nIn the US, forecasts and official alerts come from the National Weather Service. Everywhere else, it uses Open-Meteo model data, labels it as such, and reminds you to check your local weather authority."
+
+  - id: p19
+    pillar: product
+    layout: tip
+    eyebrow: Fixed schedule
+    headline: Can only run at 6 AM?\nCheck that exact slot.
+    body: Set the same earliest and latest time. PuddleRunner also names the nearest better slot.
+    x: "Only have one possible time? Set PuddleRunner's earliest and latest start to the same time. You get that exact slot checked, plus the nearest better slot that day."
+    caption: "Only have one possible time to run?\n\nSet the earliest and latest start to the same time. PuddleRunner checks that exact slot and also names the nearest better slot that day, in case you can shift."
+
+  - id: p20
+    pillar: science
+    layout: photo
+    photo: run-fog.jpg
+    eyebrow: Visibility
+    headline: Dense fog plus dark\nmeans poor.
+    body: Fog in daylight is a note. Fog in the dark, where drivers cannot see you, is a hazard.
+    x: "Fog on its own is a note. Dense fog in the dark is different: drivers can't see you. PuddleRunner rates those windows poor."
+    caption: "Fog on its own is just a note.\n\nDense fog in the dark is different, because drivers can't see you. PuddleRunner rates those windows poor and shows you when the fog or the dark lifts."
+
+  - id: p21
+    pillar: habit
+    layout: tip
+    eyebrow: Keep the habit
+    headline: Bad weather now?\nA better window may be hours away.
+    body: Before you skip, check the strip of start times for today and tomorrow.
+    x: "Weather is one of the easiest reasons to skip a run. Before you do, check PuddleRunner's strip of start times for today and tomorrow. The better window is often a few hours away."
+    caption: "Weather is one of the easiest reasons to skip a run.\n\nBefore you do, check PuddleRunner's strip of start times for today and tomorrow. The better window is often only a few hours away."
+
+  - id: p22
+    pillar: trust
+    layout: tip
+    eyebrow: Official alerts
+    headline: Weather alerts\nare built in.
+    body: Active National Weather Service alerts for US locations shape every rating.
+    x: "PuddleRunner reads active National Weather Service alerts for US locations. A wind chill warning, ice storm or extreme heat warning rates your run window poor automatically."
+    caption: "PuddleRunner reads active National Weather Service alerts for US locations.\n\nWarnings for wind chill, ice storms, blizzards or extreme heat rate a run window poor automatically, and advisories make it fair, so you see them before you lace up."
+
+  - id: p23
+    pillar: product
+    layout: photo
+    photo: run-night.jpg
+    eyebrow: What to expect
+    headline: Not just a rating.\nWhat to wear and bring.
+    body: Each window lists the top reasons and a line on layers, hydration, light and footing.
+    x: "A rating is only half the answer. Each PuddleRunner window shows the top reasons and a what to expect line covering layers, hydration, light and footing."
+    caption: "A rating is only half the answer.\n\nEach PuddleRunner window shows the top reasons behind it, plus a what to expect line covering layers, hydration, light and footing."
+
+  - id: p24
+    pillar: science
+    layout: stat
+    eyebrow: Dew point
+    stat: 65°F
+    headline: Above this dew point,\nair feels sticky.
+    body: Humid air stops sweat from cooling you. PuddleRunner watches dew point, not just temperature.
+    x: "Dew point is the humidity number runners should know. Above 65°F the air feels sticky and sweat stops cooling you well. PuddleRunner checks it for every hour of your run."
+    caption: "Dew point is the humidity number runners should know.\n\nAbove a 65°F dew point the air feels sticky and sweat stops cooling you well. Above 70°F it feels oppressive. PuddleRunner checks it for every hour of your run, not just the temperature."
+
+  - id: p25
+    pillar: trust
+    layout: tip
+    eyebrow: Open rules
+    headline: Every threshold\nis published.
+    body: The rules behind each rating, and the research behind them, are on puddlerunner.com.
+    x: "No black box. Every threshold PuddleRunner uses to rate a run, and the research behind it, is published on the Running weather science page."
+    caption: "No black box.\n\nEvery threshold PuddleRunner uses to rate a run is published, along with the research behind it, on the Running weather science page at puddlerunner.com."
+
+  - id: p26
+    pillar: habit
+    layout: photo
+    photo: runner.jpg
+    eyebrow: Weekend
+    headline: Weekend long run?\nPick the morning now.
+    body: Compare Saturday and Sunday side by side before you set the alarm.
+    x: "Weekend long run on the calendar? Open PuddleRunner, set your distance and pace, and compare Saturday and Sunday before you set the alarm."
+    caption: "Weekend long run on the calendar?\n\nOpen PuddleRunner, set your distance and pace, and compare Saturday and Sunday side by side before you set the alarm."
+
+  - id: p27
+    pillar: product
+    layout: tip
+    eyebrow: Forecasts change
+    headline: Check again\nthe morning of.
+    body: Forecasts update through the day. Your plan link always shows the latest.
+    x: "Forecasts change. Save your PuddleRunner plan link and open it again the morning of your run. It re-checks every start time against the newest forecast."
+    caption: "Forecasts change.\n\nSave your PuddleRunner plan link and open it again the morning of your run. It re-checks every start time against the newest forecast."
+
+  - id: p28
+    pillar: trust
+    layout: tip
+    eyebrow: Free
+    headline: Free for runners.\nAlways.
+    body: No subscription, no account, no paywall on any feature.
+    x: "PuddleRunner is free and will stay free for runners and walkers. No subscription, no account, nothing locked behind a paywall."
+    caption: "PuddleRunner is free and will stay free for runners and walkers.\n\nNo subscription, no account, and nothing locked behind a paywall."
+
+  - id: p29
+    pillar: science
+    layout: tip
+    eyebrow: Hazards win
+    headline: No setting turns a\nthunderstorm into a go.
+    body: Comfort settings move the fair lines. Hazards never move.
+    x: "In PuddleRunner, your comfort settings move the fair lines. Hazards never move: thunder, ice, extreme heat or cold and official warnings always rate a window poor."
+    caption: "Your comfort settings move the fair lines. Hazards never move.\n\nThunder, ice, extreme heat or cold, and official warnings always rate a window poor in PuddleRunner, whatever your preferences."
+
+  - id: p30
+    pillar: habit
+    layout: tip
+    eyebrow: Tell us
+    headline: What should\nPuddleRunner check next?
+    body: Reply with what you would add. We read every one.
+    x: "PuddleRunner is built for runners and walkers, and it's still growing. What should it check next? Reply and tell us."
+    caption: "PuddleRunner is built for runners and walkers, and it's still growing.\n\nWhat should it check next? Tell us in the comments."

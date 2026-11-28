@@ -1,0 +1,5 @@
+playwright==1.49.1
+Jinja2==3.1.6
+PyYAML==6.0.2
+requests==2.32.4
+requests-oauthlib==2.0.0
