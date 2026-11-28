@@ -8,19 +8,22 @@
 :root {
   --deep: #123f43; --deeper: #0d2e31; --ink: #f2f7f4; --muted: #b9d3cf;
   --accent: #ff5a1f; --accent-soft: #ff7a45; --lime: #dcebba; --rule: #2a5d61;
+  --bg: {{ theme.bg }}; --fg: {{ theme.ink }}; --fg-muted: {{ theme.muted }};
+  --eyebrow: {{ theme.eyebrow }}; --stat: {{ theme.stat }}; --url: {{ theme.url }};
+  --mark-bg: {{ theme.mark_bg }}; --mark-ink: {{ theme.mark_ink }};
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: {{ w }}px; height: {{ h }}px; overflow: hidden; }
-body { background: var(--deep); color: var(--ink); font-family: DM, sans-serif; position: relative; }
+body { background: var(--bg); color: var(--fg); font-family: DM, sans-serif; position: relative; }
 
 .brand { display: flex; align-items: center; gap: 16px; font: 800 {{ 40 * s }}px Manrope, sans-serif; letter-spacing: -1.5px; }
-.mark { width: {{ 60 * s }}px; height: {{ 60 * s }}px; border-radius: {{ 15 * s }}px; background: var(--lime); color: var(--deeper); display: grid; place-items: center; }
+.mark { width: {{ 60 * s }}px; height: {{ 60 * s }}px; border-radius: {{ 15 * s }}px; background: var(--mark-bg); color: var(--mark-ink); display: grid; place-items: center; }
 .mark svg { width: 68%; height: 68%; }
-.eyebrow { font: 700 {{ 22 * s }}px DM, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-soft); margin-bottom: {{ 22 * s }}px; }
+.eyebrow { font: 700 {{ 22 * s }}px DM, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--eyebrow); margin-bottom: {{ 22 * s }}px; }
 h1 { font: 750 {{ hsize * s }}px/1.08 Manrope, sans-serif; letter-spacing: -2px; white-space: pre-line; }
-.stat { font: 800 {{ ssize * s }}px/1 Manrope, sans-serif; letter-spacing: -4px; color: var(--accent); margin-bottom: {{ 18 * s }}px; white-space: nowrap; }
-.body { font: 450 {{ 28 * s }}px/1.45 DM, sans-serif; color: var(--muted); margin-top: {{ 26 * s }}px; max-width: 30ch; }
-.url { font: 700 {{ 28 * s }}px DM, sans-serif; color: var(--lime); letter-spacing: .5px; }
+.stat { font: 800 {{ ssize * s }}px/1 Manrope, sans-serif; letter-spacing: -4px; color: var(--stat); margin-bottom: {{ 18 * s }}px; white-space: nowrap; }
+.body { font: 450 {{ 28 * s }}px/1.45 DM, sans-serif; color: var(--fg-muted); margin-top: {{ 26 * s }}px; max-width: 30ch; }
+.url { font: 700 {{ 28 * s }}px DM, sans-serif; color: var(--url); letter-spacing: .5px; }
 .credit { font: 400 {{ 15 * s }}px DM, sans-serif; color: rgba(255,255,255,.75); }
 .bar { position: absolute; left: 0; right: 0; bottom: 0; height: {{ 14 * s }}px; background: linear-gradient(90deg, var(--accent) 0 34%, var(--lime) 34% 67%, var(--accent-soft) 67%); }
 .photo { background-size: cover; background-position: center; position: absolute; }

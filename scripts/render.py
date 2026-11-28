@@ -44,6 +44,20 @@ PHOTO_CREDITS: dict[str, str] = {
     "runner.jpg": "Photo: Shixart1985, CC BY 2.0",
 }
 
+# Background themes from the PuddleRunner palette (static/style.css in the app).
+# Posts rotate through THEME_CYCLE unless a post sets `theme:` in posts.yaml.
+THEMES: dict[str, dict[str, str]] = {
+    "teal": {"bg": "#123f43", "ink": "#f2f7f4", "muted": "#b9d3cf", "eyebrow": "#ff7a45",
+             "stat": "#ff5a1f", "url": "#dcebba", "mark_bg": "#dcebba", "mark_ink": "#0d2e31"},
+    "cream": {"bg": "#f5f6f2", "ink": "#14211f", "muted": "#4c5a57", "eyebrow": "#a33208",
+              "stat": "#ff5a1f", "url": "#123f43", "mark_bg": "#123f43", "mark_ink": "#dcebba"},
+    "lime": {"bg": "#dcebba", "ink": "#123f43", "muted": "#2f6243", "eyebrow": "#a33208",
+             "stat": "#a33208", "url": "#123f43", "mark_bg": "#123f43", "mark_ink": "#dcebba"},
+    "orange": {"bg": "#ff5a1f", "ink": "#1a0c04", "muted": "#3d1606", "eyebrow": "#fff0e8",
+               "stat": "#ffffff", "url": "#123f43", "mark_bg": "#123f43", "mark_ink": "#dcebba"},
+}
+THEME_CYCLE = ["teal", "cream", "lime", "orange"]
+
 FORMATS = {
     "x": {"w": 1600, "h": 900, "wide": True, "s": 1.0},
     "ig": {"w": 1080, "h": 1350, "wide": False, "s": 1.0},
@@ -54,7 +68,8 @@ def load_posts() -> list[dict[str, Any]]:
     """Return the post list from content/posts.yaml."""
     data = yaml.safe_load((ROOT / "content" / "posts.yaml").read_text(encoding="utf-8"))
     posts = data["posts"]
-    for post in posts:
+    for index, post in enumerate(posts):
+        post.setdefault("theme", THEME_CYCLE[index % len(THEME_CYCLE)])
         # YAML plain scalars keep "\\n" literally; turn it into a real line break.
         post["headline"] = str(post["headline"]).replace("\\n", "\n")
     return posts
@@ -86,6 +101,7 @@ def render_html(post: dict[str, Any], fmt: str) -> str:
     photo = post.get("photo")
     return env.get_template("card.html").render(
         post=post,
+        theme=THEMES[post["theme"]],
         headline=post["headline"],
         fonts=(ASSETS / "fonts").as_uri(),
         photo_url=(ASSETS / "photos" / photo).as_uri() if photo else "",
