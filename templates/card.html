@@ -16,15 +16,15 @@
 html, body { width: {{ w }}px; height: {{ h }}px; overflow: hidden; }
 body { background: var(--bg); color: var(--fg); font-family: DM, sans-serif; position: relative; }
 
-.brand { display: flex; align-items: center; gap: 16px; font: 800 {{ 40 * s }}px Manrope, sans-serif; letter-spacing: -1.5px; }
-.mark { width: {{ 60 * s }}px; height: {{ 60 * s }}px; border-radius: {{ 15 * s }}px; background: var(--mark-bg); color: var(--mark-ink); display: grid; place-items: center; }
+.brand { display: flex; align-items: center; gap: 16px; font: 800 {{ 46 * s }}px Manrope, sans-serif; letter-spacing: -1.5px; }
+.mark { width: {{ 66 * s }}px; height: {{ 66 * s }}px; border-radius: {{ 15 * s }}px; background: var(--mark-bg); color: var(--mark-ink); display: grid; place-items: center; }
 .mark svg { width: 68%; height: 68%; }
-.eyebrow { font: 700 {{ 22 * s }}px DM, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--eyebrow); margin-bottom: {{ 22 * s }}px; }
+.eyebrow { font: 700 {{ 34 * s }}px DM, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--eyebrow); margin-bottom: {{ 22 * s }}px; }
 h1 { font: 750 {{ hsize * s }}px/1.08 Manrope, sans-serif; letter-spacing: -2px; white-space: pre-line; }
 .stat { font: 800 {{ ssize * s }}px/1 Manrope, sans-serif; letter-spacing: -4px; color: var(--stat); margin-bottom: {{ 18 * s }}px; white-space: nowrap; }
-.body { font: 450 {{ 28 * s }}px/1.45 DM, sans-serif; color: var(--fg-muted); margin-top: {{ 26 * s }}px; max-width: 30ch; }
-.url { font: 700 {{ 28 * s }}px DM, sans-serif; color: var(--url); letter-spacing: .5px; }
-.credit { font: 400 {{ 15 * s }}px DM, sans-serif; color: rgba(255,255,255,.75); }
+.body { font: 500 {{ 42 * s }}px/1.3 DM, sans-serif; color: var(--fg-muted); margin-top: {{ 22 * s }}px; max-width: {{ '1300px' if wide else '920px' }}; }
+.url { font: 700 {{ 36 * s }}px DM, sans-serif; color: var(--url); letter-spacing: .5px; }
+.credit { font: 400 {{ 18 * s }}px DM, sans-serif; color: rgba(255,255,255,.75); }
 .bar { position: absolute; left: 0; right: 0; bottom: 0; height: {{ 14 * s }}px; background: linear-gradient(90deg, var(--accent) 0 34%, var(--lime) 34% 67%, var(--accent-soft) 67%); }
 .photo { background-size: cover; background-position: center; position: absolute; }
 .photo .credit { position: absolute; right: 18px; bottom: 16px; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
@@ -33,13 +33,13 @@ h1 { font: 750 {{ hsize * s }}px/1.08 Manrope, sans-serif; letter-spacing: -2px;
 /* X: 1600 x 900 */
 .text { position: absolute; left: 90px; top: 80px; bottom: 80px; width: {{ 840 if post.layout == 'photo' else 1300 }}px; display: flex; flex-direction: column; }
 .main { margin-top: auto; margin-bottom: auto; }
-.foot { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.foot { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 24px; }
 .photo { right: 0; top: 0; bottom: 0; width: 640px; }
 {% else %}
 /* Instagram and Facebook: 1080 x 1350 */
 .text { position: absolute; left: 80px; right: 80px; top: {{ 620 if post.layout == 'photo' else 90 }}px; bottom: 90px; display: flex; flex-direction: column; }
 .main { margin-top: {{ '40px' if post.layout == 'photo' else 'auto' }}; margin-bottom: auto; }
-.foot { display: flex; align-items: center; justify-content: space-between; }
+.foot { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
 .photo { left: 0; right: 0; top: 0; height: 600px; }
 {% endif %}
 </style>

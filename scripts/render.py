@@ -58,6 +58,15 @@ THEMES: dict[str, dict[str, str]] = {
 }
 THEME_CYCLE = ["teal", "cream", "lime", "orange"]
 
+# Shrinks the headline and stat a step at a time until the text block fits the card.
+FIT_SCRIPT = """() => {
+  const box = document.querySelector('.text');
+  const parts = [document.querySelector('h1'), document.querySelector('.stat')].filter(Boolean);
+  for (let i = 0; i < 40 && box.scrollHeight > box.clientHeight + 1; i++) {
+    for (const el of parts) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 0.95) + 'px';
+  }
+}"""
+
 FORMATS = {
     "x": {"w": 1600, "h": 900, "wide": True, "s": 1.0},
     "ig": {"w": 1080, "h": 1350, "wide": False, "s": 1.0},
@@ -84,14 +93,22 @@ def headline_size(post: dict[str, Any], wide: bool) -> int:
         width = 920
     # Manrope at 750 weight averages about 0.52 em per character.
     size = int(width / (longest * 0.52))
-    cap = 84 if post["layout"] == "stat" else 96
+    if post.get("pillar") == "live":
+        cap = 130
+    elif post["layout"] == "stat":
+        cap = 104
+    elif post["layout"] == "photo":
+        cap = 104 if wide else 112
+    else:
+        cap = 150 if wide else 124
     return max(48, min(cap, size))
 
 
 def stat_size(post: dict[str, Any], wide: bool) -> int:
     """Pick a size for the large figure on stat cards."""
     width = 1300 if wide else 920
-    return max(90, min(200, int(width / (max(1, len(str(post.get("stat", "")))) * 0.6))))
+    cap = 260 if wide and post.get("pillar") == "live" else 200
+    return max(90, min(cap, int(width / (max(1, len(str(post.get("stat", "")))) * 0.6))))
 
 
 def render_html(post: dict[str, Any], fmt: str) -> str:
@@ -135,6 +152,7 @@ def render_posts(posts: list[dict[str, Any]]) -> list[Path]:
                 html_path.write_text(render_html(post, fmt), encoding="utf-8")
                 page.goto(html_path.as_uri(), wait_until="networkidle")
                 page.evaluate("document.fonts.ready")
+                page.evaluate(FIT_SCRIPT)
                 target = OUT / f"{post['id']}-{fmt}.jpg"
                 page.screenshot(path=str(target), type="jpeg", quality=90)
                 html_path.unlink()

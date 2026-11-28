@@ -88,6 +88,21 @@ def _conditions(window: dict[str, Any]) -> str:
     return ", ".join(parts)
 
 
+def _card_line(window: dict[str, Any], sky: str) -> str:
+    """Short conditions line for the card, sized to read on a phone."""
+    low, high = window.get("temp_min"), window.get("temp_max")
+    parts = []
+    if low is not None and high is not None:
+        parts.append(f"{round(high)}°F" if round(low) == round(high) else f"{round(low)}–{round(high)}°F")
+    if sky:
+        parts.append(sky)
+    if window.get("wind_max") is not None:
+        parts.append(f"wind {round(window['wind_max'])} mph")
+    if window.get("precip_max") is not None:
+        parts.append(f"{round(window['precip_max'])}% rain")
+    return " · ".join(parts)
+
+
 def _first_reason(window: dict[str, Any]) -> str:
     """The planner's top reason for a window, trimmed to its first clause."""
     for reason in window.get("reasons") or []:
@@ -129,15 +144,15 @@ def build(city: dict[str, Any], data: dict[str, Any], day: str) -> dict[str, Any
         lead = f"Running 5 miles in {city['name']} today? Best start: {start}. {conditions}{sky_part}."
         text = f"{lead}{contrast}\n\nWhen's your run today?"
         short = f"{lead}\n\nWhen's your run today?"  # used if the contrast line would pass 280
-        card = {"layout": "stat", "eyebrow": f"Today in {city['name']} · 5 miles", "stat": start,
-                "headline": "Best time to run today", "body": f"{best['label']}. {conditions[0].upper() + conditions[1:]}."}
+        card = {"layout": "stat", "eyebrow": "Best time to run today · 5 miles", "stat": start,
+                "headline": city["name"], "body": _card_line(best, sky)}
     else:
         reason = _first_reason(today["windows"][0])
         text = (f"Rough day to run in {city['name']}: every start time today is rated poor. "
                 f"{reason}.\n\nTreadmill, rest day, or brave it?")
         short = text
-        card = {"layout": "stat", "eyebrow": f"Today in {city['name']} · 5 miles", "stat": "Rest day?",
-                "headline": "No good window today", "body": reason + "."}
+        card = {"layout": "stat", "eyebrow": "No good window today · 5 miles", "stat": "Rest day?",
+                "headline": city["name"], "body": reason + "."}
 
     return {
         "id": post_id, "pillar": "live", "theme": "teal", **card,
