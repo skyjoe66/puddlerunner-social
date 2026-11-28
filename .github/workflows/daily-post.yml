@@ -16,9 +16,9 @@ on:
         description: "Optional post id to publish (for example p05). Blank picks the next one."
         type: string
         default: ""
-  # Daily at 12:00 UTC (7 AM Eastern in winter). Enabled after the first test post is approved.
-  # schedule:
-  #   - cron: "0 12 * * *"
+  # Daily at 12:00 UTC: 7 AM Eastern in winter, 8 AM during daylight saving time.
+  schedule:
+    - cron: "0 12 * * *"
 
 permissions:
   contents: write
