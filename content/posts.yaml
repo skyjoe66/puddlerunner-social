@@ -14,7 +14,8 @@
 #   headline  large text on the image (use \n for a forced line break)
 #   body      one or two short sentences on the image
 #   stat      large figure (stat layout only)
-#   x         X post text; the tracked link is appended unless link is false
+#   tags      hashtags for X (default "#running"); keep to one or two
+#   x         X post text; hashtags and the tracked link are appended
 #   caption   Instagram and Facebook caption; Facebook gets the link appended,
 #             Instagram gets "Link in bio" because links there are not clickable
 
@@ -33,6 +34,7 @@ posts:
 
   - id: p02
     pillar: talk
+    tags: "#winterrunning #running"
     layout: stat
     eyebrow: Settle this
     stat: "__°F"
@@ -42,6 +44,7 @@ posts:
 
   - id: p03
     pillar: talk
+    tags: "#winterrunning #running"
     layout: tip
     eyebrow: This or that
     headline: Treadmill\nor 35°F and drizzle?
@@ -97,6 +100,7 @@ posts:
 
   - id: p09
     pillar: tip
+    tags: "#winterrunning #running"
     layout: tip
     eyebrow: Cold weather tip
     headline: Dress for 15°F warmer\nthan it feels outside.
@@ -143,6 +147,7 @@ posts:
 
   - id: p14
     pillar: talk
+    tags: "#winterrunning #running"
     layout: photo
     photo: run-snow.jpg
     eyebrow: First snow
@@ -153,6 +158,7 @@ posts:
 
   - id: p15
     pillar: talk
+    tags: "#winterrunning #running"
     layout: tip
     eyebrow: Gear check
     headline: The one piece of\nwinter gear you'd keep.
@@ -170,6 +176,7 @@ posts:
 
   - id: p17
     pillar: tip
+    tags: "#winterrunning #running"
     layout: tip
     eyebrow: Ice
     headline: Freezing rain is\nnever worth it.
@@ -188,6 +195,7 @@ posts:
 
   - id: p19
     pillar: tip
+    tags: "#winterrunning #running"
     layout: tip
     eyebrow: Feels-like
     headline: Check the feels-like,\nnot just the temperature.
@@ -216,6 +224,7 @@ posts:
 
   - id: p22
     pillar: talk
+    tags: "#winterrunning #running"
     layout: tip
     eyebrow: This or that
     headline: Morning dark\nor evening dark?

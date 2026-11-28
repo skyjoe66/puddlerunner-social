@@ -114,14 +114,19 @@ def render_html(post: dict[str, Any], fmt: str) -> str:
 
 
 def render(ids: list[str] | None = None) -> list[Path]:
-    """Render the selected posts (all when ids is empty) and return the files written."""
+    """Render the selected bank posts (all when ids is empty) and return the files written."""
+    return render_posts([p for p in load_posts() if not ids or p["id"] in ids])
+
+
+def render_posts(posts: list[dict[str, Any]]) -> list[Path]:
+    """Render post dicts (from the bank or built live) and return the files written."""
     OUT.mkdir(exist_ok=True)
-    posts = [p for p in load_posts() if not ids or p["id"] in ids]
     written: list[Path] = []
     with sync_playwright() as pw:
         executable = os.environ.get("CHROMIUM_PATH")  # optional override for local runs
         browser = pw.chromium.launch(executable_path=executable) if executable else pw.chromium.launch()
         for post in posts:
+            post.setdefault("theme", "teal")
             if post["layout"] == "photo" and post.get("photo") not in PHOTO_CREDITS:
                 raise ValueError(f"{post['id']}: photo {post.get('photo')!r} has no credit line")
             for fmt, spec in FORMATS.items():

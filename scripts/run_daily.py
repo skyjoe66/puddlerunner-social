@@ -15,17 +15,21 @@ import argparse
 import json
 import sys
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_posts import check, link, x_text  # noqa: E402
-from render import OUT, load_posts, render  # noqa: E402
+from check_posts import X_LIMIT, check, link, x_length, x_text  # noqa: E402
+from render import OUT, load_posts, render_posts  # noqa: E402
+import live  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "state" / "posted.json"
-PLATFORMS = ("x",)  # instagram and facebook are added once the Meta token exists
+PLATFORMS = ("x",)
+LIVE_WEEKDAYS = {0, 2, 4}  # Monday, Wednesday, Friday in Eastern time
+EASTERN = ZoneInfo("America/New_York")  # instagram and facebook are added once the Meta token exists
 
 
 def load_state() -> dict[str, list[dict[str, Any]]]:
@@ -50,6 +54,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--post-id", default="")
+    parser.add_argument("--kind", choices=["auto", "live", "bank"], default="auto",
+                        help="auto: live city post on Mon/Wed/Fri, bank post otherwise")
     args = parser.parse_args()
 
     posts = load_posts()
@@ -67,9 +73,25 @@ def main() -> int:
             return 1
         post = matches[0]
     else:
-        post = next_post(posts, log)
+        now_et = datetime.now(EASTERN)
+        want_live = args.kind == "live" or (args.kind == "auto" and now_et.weekday() in LIVE_WEEKDAYS)
+        post = None
+        if want_live:
+            city = live.next_city(log)
+            try:
+                post = live.build(city, live.fetch_plan(city), now_et.date().isoformat())
+            except live.LiveError as exc:
+                print(f"Live post for {city['name']} failed, using the bank instead: {exc}")
+        if post is None:
+            post = next_post(posts, log)
 
-    render([post["id"]])
+    if x_length(post) > X_LIMIT and post.get("x_short"):
+        post["x"] = post["x_short"]
+    if x_length(post) > X_LIMIT:
+        print(f"Post {post['id']} is {x_length(post)} characters, over the X limit")
+        return 1
+
+    render_posts([post])
     image = OUT / f"{post['id']}-x.jpg"
     text = x_text(post)
     print(f"Post {post['id']} ({post['pillar']})\n---\n{text}\n---\nImage: {image.relative_to(ROOT)}")
@@ -85,7 +107,7 @@ def main() -> int:
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     print(f"Published: {url}")
-    print(f"Tracked link: {link(post, 'x')}")
+    print(f"Tracked link: {post.get('link_url') or link(post, 'x')}")
     return 0
 
 

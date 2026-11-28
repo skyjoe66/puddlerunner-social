@@ -7,6 +7,11 @@ on:
         description: "Dry run: render and show the post without publishing"
         type: boolean
         default: true
+      kind:
+        description: "auto (live city post Mon/Wed/Fri), live, or bank"
+        type: choice
+        options: [auto, live, bank]
+        default: auto
       post_id:
         description: "Optional post id to publish (for example p05). Blank picks the next one."
         type: string
@@ -51,6 +56,7 @@ jobs:
         run: |
           ARGS=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          if [ -n "${{ inputs.kind }}" ]; then ARGS="$ARGS --kind ${{ inputs.kind }}"; fi
           if [ -n "${{ inputs.post_id }}" ]; then ARGS="$ARGS --post-id ${{ inputs.post_id }}"; fi
           python scripts/run_daily.py $ARGS
 

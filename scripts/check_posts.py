@@ -26,17 +26,25 @@ def link(post: dict[str, Any], source: str) -> str:
     return UTM_BASE.format(source=source, id=post["id"])
 
 
+DEFAULT_TAGS = "#running"
+
+
 def x_text(post: dict[str, Any]) -> str:
-    """Return the full X post text with the tracked link."""
+    """Return the full X post text: copy, hashtags, then the tracked link."""
+    body = post["x"].strip()
+    tags = post.get("tags", DEFAULT_TAGS)
+    if tags:
+        body = f"{body}\n\n{tags}"
     if post.get("link", True) is False:
-        return post["x"].strip()
-    return f"{post['x'].strip()}\n\n{link(post, 'x')}"
+        return body
+    return f"{body}\n{post.get('link_url') or link(post, 'x')}"
 
 
 def x_length(post: dict[str, Any]) -> int:
     """Return the length X will count for the post."""
-    base = len(post["x"].strip())
-    return base if post.get("link", True) is False else base + 2 + X_LINK_LENGTH
+    tags = post.get("tags", DEFAULT_TAGS)
+    base = len(post["x"].strip()) + (len(tags) + 2 if tags else 0)
+    return base if post.get("link", True) is False else base + 1 + X_LINK_LENGTH
 
 
 def check(posts: list[dict[str, Any]]) -> list[str]:
