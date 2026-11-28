@@ -115,6 +115,8 @@ def main() -> int:
             from publish_facebook import page_info
             info = page_info()
             print(f"Facebook token OK: posts would go to Page '{info.get('name')}' (id {info.get('id')})")
+            if info.get("kind") == "user":
+                print("Note: META_TOKEN is a user token. It works, but it expires; save the Page token from me/accounts instead.")
         print("Dry run: nothing published.")
         return 0
 
