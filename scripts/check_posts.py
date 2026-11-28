@@ -28,12 +28,15 @@ def link(post: dict[str, Any], source: str) -> str:
 
 def x_text(post: dict[str, Any]) -> str:
     """Return the full X post text with the tracked link."""
+    if post.get("link", True) is False:
+        return post["x"].strip()
     return f"{post['x'].strip()}\n\n{link(post, 'x')}"
 
 
 def x_length(post: dict[str, Any]) -> int:
     """Return the length X will count for the post."""
-    return len(post["x"].strip()) + 2 + X_LINK_LENGTH
+    base = len(post["x"].strip())
+    return base if post.get("link", True) is False else base + 2 + X_LINK_LENGTH
 
 
 def check(posts: list[dict[str, Any]]) -> list[str]:
