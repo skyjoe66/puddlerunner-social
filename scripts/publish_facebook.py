@@ -13,7 +13,7 @@ from typing import Any
 
 import requests
 
-GRAPH_VERSION = os.environ.get("META_GRAPH_VERSION", "v23.0")
+GRAPH_VERSION = os.environ.get("META_GRAPH_VERSION", "v27.0")
 GRAPH = f"https://graph.facebook.com/{GRAPH_VERSION}"
 TIMEOUT = 90
 
