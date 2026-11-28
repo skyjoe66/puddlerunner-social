@@ -2,7 +2,7 @@
 
 Usage:
   python scripts/run_daily.py --dry-run           # render and print, publish nothing
-  python scripts/run_daily.py                     # publish the next unposted post to X
+  python scripts/run_daily.py                     # publish the next unposted post to X, Facebook and Instagram
   python scripts/run_daily.py --post-id p05       # publish a specific post
   python scripts/run_daily.py --platforms facebook --post-id p05   # one platform only
 
@@ -60,8 +60,8 @@ def main() -> int:
     parser.add_argument("--post-id", default="")
     parser.add_argument("--kind", choices=["auto", "live", "bank"], default="auto",
                         help="auto: live city post on Mon/Wed/Fri, bank post otherwise")
-    parser.add_argument("--platforms", default="x,facebook",
-                        help="comma list of platforms to post to (facebook needs META_TOKEN)")
+    parser.add_argument("--platforms", default="x,facebook,instagram",
+                        help="comma list of platforms to post to (facebook and instagram need META_TOKEN)")
     args = parser.parse_args()
     wanted = {p.strip() for p in args.platforms.split(",") if p.strip()}
     use_facebook = "facebook" in wanted and bool(os.environ.get("META_TOKEN"))
