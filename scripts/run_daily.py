@@ -4,6 +4,9 @@ Usage:
   python scripts/run_daily.py --dry-run           # render and print, publish nothing
   python scripts/run_daily.py                     # publish the next unposted post to X
   python scripts/run_daily.py --post-id p05       # publish a specific post
+  python scripts/run_daily.py --platforms facebook --post-id p05   # one platform only
+
+Facebook is posted only when META_TOKEN is set, so the job keeps working on X alone.
 
 Posted items are recorded in state/posted.json, which the workflow commits back
 to the repo so the next run picks the following post. When every post has run,
@@ -13,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -21,15 +25,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_posts import X_LIMIT, check, link, x_length, x_text  # noqa: E402
+from check_posts import X_LIMIT, check, facebook_text, link, x_length, x_text  # noqa: E402
 from render import OUT, load_posts, render_posts  # noqa: E402
 import live  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "state" / "posted.json"
-PLATFORMS = ("x",)
+PLATFORMS = ("x", "facebook")
 LIVE_WEEKDAYS = {0, 2, 4}  # Monday, Wednesday, Friday in Eastern time
-EASTERN = ZoneInfo("America/New_York")  # instagram and facebook are added once the Meta token exists
+EASTERN = ZoneInfo("America/New_York")
 
 
 def load_state() -> dict[str, list[dict[str, Any]]]:
@@ -56,7 +60,13 @@ def main() -> int:
     parser.add_argument("--post-id", default="")
     parser.add_argument("--kind", choices=["auto", "live", "bank"], default="auto",
                         help="auto: live city post on Mon/Wed/Fri, bank post otherwise")
+    parser.add_argument("--platforms", default="x,facebook",
+                        help="comma list of platforms to post to (facebook needs META_TOKEN)")
     args = parser.parse_args()
+    wanted = {p.strip() for p in args.platforms.split(",") if p.strip()}
+    use_facebook = "facebook" in wanted and bool(os.environ.get("META_TOKEN"))
+    if "facebook" in wanted and not use_facebook:
+        print("META_TOKEN not set: skipping Facebook.")
 
     posts = load_posts()
     problems = check(posts)
@@ -93,22 +103,47 @@ def main() -> int:
 
     render_posts([post])
     image = OUT / f"{post['id']}-x.jpg"
+    fb_image = OUT / f"{post['id']}-ig.jpg"  # 4:5 portrait fills more of the Facebook feed
     text = x_text(post)
-    print(f"Post {post['id']} ({post['pillar']})\n---\n{text}\n---\nImage: {image.relative_to(ROOT)}")
+    if "x" in wanted:
+        print(f"X post {post['id']} ({post['pillar']})\n---\n{text}\n---\nImage: {image.relative_to(ROOT)}")
+    if use_facebook:
+        print(f"Facebook post {post['id']}\n---\n{facebook_text(post)}\n---\nImage: {fb_image.relative_to(ROOT)}")
 
     if args.dry_run:
+        if use_facebook:
+            from publish_facebook import page_info
+            info = page_info()
+            print(f"Facebook token OK: posts would go to Page '{info.get('name')}' (id {info.get('id')})")
         print("Dry run: nothing published.")
         return 0
 
-    from publish_x import publish  # imported late so dry runs need no secrets
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    failures = 0
+    if "x" in wanted:
+        from publish_x import publish  # imported late so dry runs need no secrets
+        url = publish(text, image)
+        log.append({"id": post["id"], "at": now, "url": url})
+        _save(state)
+        print(f"Published to X: {url}")
+        print(f"Tracked link: {post.get('link_url') or link(post, 'x')}")
+    if use_facebook:
+        from publish_facebook import FacebookError, publish as publish_facebook
+        try:
+            url = publish_facebook(facebook_text(post), fb_image)
+            state.setdefault("facebook", []).append({"id": post["id"], "at": now, "url": url})
+            _save(state)
+            print(f"Published to Facebook: {url}")
+        except FacebookError as exc:  # X already went out; report and fail the run without undoing it
+            print(f"Facebook post failed: {exc}")
+            failures += 1
+    return 1 if failures else 0
 
-    url = publish(text, image)
-    log.append({"id": post["id"], "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "url": url})
+
+def _save(state: dict[str, list[dict[str, Any]]]) -> None:
+    """Write the posting log."""
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-    print(f"Published: {url}")
-    print(f"Tracked link: {post.get('link_url') or link(post, 'x')}")
-    return 0
 
 
 if __name__ == "__main__":

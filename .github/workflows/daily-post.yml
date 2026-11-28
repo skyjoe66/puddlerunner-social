@@ -16,6 +16,10 @@ on:
         description: "Optional post id to publish (for example p05). Blank picks the next one."
         type: string
         default: ""
+      platforms:
+        description: "Platforms to post to: x,facebook (Facebook needs the META_TOKEN secret)"
+        type: string
+        default: "x,facebook"
   # Daily at 12:00 UTC: 7 AM Eastern in winter, 8 AM during daylight saving time.
   schedule:
     - cron: "0 12 * * *"
@@ -53,11 +57,13 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
         run: |
           ARGS=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           if [ -n "${{ inputs.kind }}" ]; then ARGS="$ARGS --kind ${{ inputs.kind }}"; fi
           if [ -n "${{ inputs.post_id }}" ]; then ARGS="$ARGS --post-id ${{ inputs.post_id }}"; fi
+          if [ -n "${{ inputs.platforms }}" ]; then ARGS="$ARGS --platforms ${{ inputs.platforms }}"; fi
           python scripts/run_daily.py $ARGS
 
       - name: Keep the rendered images
@@ -69,7 +75,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Record what was posted
-        if: success()
+        if: always()
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "puddlerunner-bot"

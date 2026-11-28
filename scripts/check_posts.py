@@ -47,6 +47,13 @@ def x_length(post: dict[str, Any]) -> int:
     return base if post.get("link", True) is False else base + 1 + X_LINK_LENGTH
 
 
+def facebook_text(post: dict[str, Any]) -> str:
+    """Return the Facebook caption: the longer caption text, then the tracked link."""
+    url = post.get("link_url") or link(post, "facebook")
+    url = url.replace("utm_source=x&", "utm_source=facebook&")
+    return f"{str(post['caption']).strip()}\n\n{url}"
+
+
 def check(posts: list[dict[str, Any]]) -> list[str]:
     """Return a list of problems; empty means the bank is valid."""
     problems: list[str] = []
