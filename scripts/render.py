@@ -58,10 +58,17 @@ THEMES: dict[str, dict[str, str]] = {
 }
 THEME_CYCLE = ["teal", "cream", "lime", "orange"]
 
-# Shrinks the headline and stat a step at a time until the text block fits the card.
+# Shrinks text a step at a time until it fits: one-line headlines (city names) to the card width,
+# then the headline and stat until the whole text block fits the card height.
 FIT_SCRIPT = """() => {
   const box = document.querySelector('.text');
   const parts = [document.querySelector('h1'), document.querySelector('.stat')].filter(Boolean);
+  for (const el of document.querySelectorAll('h1.one-line, .stat, .t-value')) {
+    const room = () => el.parentElement.clientWidth;
+    for (let i = 0; i < 40 && el.scrollWidth > room() + 1; i++) {
+      el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 0.95) + 'px';
+    }
+  }
   for (let i = 0; i < 40 && box.scrollHeight > box.clientHeight + 1; i++) {
     for (const el of parts) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 0.95) + 'px';
   }
@@ -94,7 +101,7 @@ def headline_size(post: dict[str, Any], wide: bool) -> int:
     # Manrope at 750 weight averages about 0.52 em per character.
     size = int(width / (longest * 0.52))
     if post.get("pillar") == "live":
-        cap = 130
+        cap = 130 if wide else 96  # city name: one line, never wraps
     elif post["layout"] == "stat":
         cap = 104
     elif post["layout"] == "photo":
@@ -107,7 +114,7 @@ def headline_size(post: dict[str, Any], wide: bool) -> int:
 def stat_size(post: dict[str, Any], wide: bool) -> int:
     """Pick a size for the large figure on stat cards."""
     width = 1300 if wide else 920
-    cap = 260 if wide and post.get("pillar") == "live" else 200
+    cap = (260 if wide else 250) if post.get("pillar") == "live" else 200
     return max(90, min(cap, int(width / (max(1, len(str(post.get("stat", "")))) * 0.6))))
 
 

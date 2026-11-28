@@ -103,6 +103,22 @@ def _card_line(window: dict[str, Any], sky: str) -> str:
     return " · ".join(parts)
 
 
+def _card_tiles(window: dict[str, Any], sky: str) -> list[dict[str, str]]:
+    """Label and value pairs shown as large tiles on the card."""
+    tiles = []
+    low, high = window.get("temp_min"), window.get("temp_max")
+    if low is not None and high is not None:
+        tiles.append({"label": "Temp", "value": f"{round(high)}°F" if round(low) == round(high)
+                      else f"{round(low)}–{round(high)}°F"})
+    if sky:
+        tiles.append({"label": "Sky", "value": sky.capitalize()})
+    if window.get("wind_max") is not None:
+        tiles.append({"label": "Wind", "value": f"{round(window['wind_max'])} mph"})
+    if window.get("precip_max") is not None:
+        tiles.append({"label": "Rain chance", "value": f"{round(window['precip_max'])}%"})
+    return tiles[:4]
+
+
 def _first_reason(window: dict[str, Any]) -> str:
     """The planner's top reason for a window, trimmed to its first clause."""
     for reason in window.get("reasons") or []:
@@ -145,14 +161,16 @@ def build(city: dict[str, Any], data: dict[str, Any], day: str) -> dict[str, Any
         text = f"{lead}{contrast}\n\nWhen's your run today?"
         short = f"{lead}\n\nWhen's your run today?"  # used if the contrast line would pass 280
         card = {"layout": "stat", "eyebrow": "Best time to run today · 5 miles", "stat": start,
-                "headline": city["name"], "body": _card_line(best, sky)}
+                "headline": city["name"], "body": _card_line(best, sky), "conditions": _card_tiles(best, sky)}
     else:
-        reason = _first_reason(today["windows"][0])
+        least_bad = min(today["windows"], key=lambda w: w.get("score", 0))
+        reason = _first_reason(least_bad) or _first_reason(today["windows"][0])
         text = (f"Rough day to run in {city['name']}: every start time today is rated poor. "
                 f"{reason}.\n\nTreadmill, rest day, or brave it?")
         short = text
         card = {"layout": "stat", "eyebrow": "No good window today · 5 miles", "stat": "Rest day?",
-                "headline": city["name"], "body": reason + "."}
+                "headline": city["name"], "body": reason + ".",
+                "conditions": _card_tiles(least_bad, _sky(data, least_bad["start"]) if least_bad.get("start") else "")}
 
     return {
         "id": post_id, "pillar": "live", "theme": "teal", **card,
