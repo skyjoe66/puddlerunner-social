@@ -17,7 +17,7 @@ on:
         type: string
         default: ""
       platforms:
-        description: "Platforms to post to: x,facebook (Facebook needs the META_TOKEN secret)"
+        description: "Platforms to post to: x,facebook,instagram (Facebook and Instagram need META_TOKEN)"
         type: string
         default: "x,facebook"
   # Daily at 12:00 UTC: 7 AM Eastern in winter, 8 AM during daylight saving time.

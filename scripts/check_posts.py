@@ -54,6 +54,14 @@ def facebook_text(post: dict[str, Any]) -> str:
     return f"{str(post['caption']).strip()}\n\n{url}"
 
 
+IG_TAGS = "#running #runners #runningweather"
+
+
+def instagram_text(post: dict[str, Any]) -> str:
+    """Return the Instagram caption: links are not clickable there, so point to the bio link."""
+    return f"{str(post['caption']).strip()}\n\nPlan your run: link in bio (puddlerunner.com)\n\n{IG_TAGS}"
+
+
 def check(posts: list[dict[str, Any]]) -> list[str]:
     """Return a list of problems; empty means the bank is valid."""
     problems: list[str] = []

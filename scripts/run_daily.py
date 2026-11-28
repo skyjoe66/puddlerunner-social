@@ -25,7 +25,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_posts import X_LIMIT, check, facebook_text, link, x_length, x_text  # noqa: E402
+from check_posts import X_LIMIT, check, facebook_text, instagram_text, link, x_length, x_text  # noqa: E402
 from render import OUT, load_posts, render_posts  # noqa: E402
 import live  # noqa: E402
 
@@ -65,8 +65,9 @@ def main() -> int:
     args = parser.parse_args()
     wanted = {p.strip() for p in args.platforms.split(",") if p.strip()}
     use_facebook = "facebook" in wanted and bool(os.environ.get("META_TOKEN"))
-    if "facebook" in wanted and not use_facebook:
-        print("META_TOKEN not set: skipping Facebook.")
+    use_instagram = "instagram" in wanted and bool(os.environ.get("META_TOKEN"))
+    if ("facebook" in wanted and not use_facebook) or ("instagram" in wanted and not use_instagram):
+        print("META_TOKEN not set: skipping Facebook and Instagram.")
 
     posts = load_posts()
     problems = check(posts)
@@ -109,6 +110,8 @@ def main() -> int:
         print(f"X post {post['id']} ({post['pillar']})\n---\n{text}\n---\nImage: {image.relative_to(ROOT)}")
     if use_facebook:
         print(f"Facebook post {post['id']}\n---\n{facebook_text(post)}\n---\nImage: {fb_image.relative_to(ROOT)}")
+    if use_instagram:
+        print(f"Instagram post {post['id']}\n---\n{instagram_text(post)}\n---\nImage: {fb_image.relative_to(ROOT)}")
 
     if args.dry_run:
         if use_facebook:
@@ -117,6 +120,15 @@ def main() -> int:
             print(f"Facebook token OK: posts would go to Page '{info.get('name')}' (id {info.get('id')})")
             if info.get("kind") == "user":
                 print("Note: META_TOKEN is a user token. It works, but it expires; save the Page token from me/accounts instead.")
+        if use_instagram:
+            from publish_instagram import account_info
+            from publish_facebook import FacebookError as _FbErr
+            try:
+                ig = account_info()
+                print(f"Instagram token OK: posts would go to @{ig['username']} (id {ig['id']})")
+            except _FbErr as exc:
+                print(f"Instagram not ready: {exc}")
+                return 1
         print("Dry run: nothing published.")
         return 0
 
@@ -138,6 +150,17 @@ def main() -> int:
             print(f"Published to Facebook: {url}")
         except FacebookError as exc:  # X already went out; report and fail the run without undoing it
             print(f"Facebook post failed: {exc}")
+            failures += 1
+    if use_instagram:
+        from publish_facebook import FacebookError as _FbErr
+        from publish_instagram import publish as publish_instagram
+        try:
+            url = publish_instagram(instagram_text(post), fb_image)
+            state.setdefault("instagram", []).append({"id": post["id"], "at": now, "url": url})
+            _save(state)
+            print(f"Published to Instagram: {url}")
+        except _FbErr as exc:
+            print(f"Instagram post failed: {exc}")
             failures += 1
     return 1 if failures else 0
 
