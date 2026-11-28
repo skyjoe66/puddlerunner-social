@@ -6,9 +6,8 @@
 # Fields
 #   id        stable key, used in UTM tags and the posted log
 #   pillar    talk (conversation, no pitch) | tip (useful, light mention) | product
-#   link      false to post on X without the site link (default true).
-#             Talk posts skip it: replies are the goal, and a linkless X post
-#             costs $0.015 instead of $0.20.
+#   link      every post carries the site link (Joe, 2026-11-28); set false
+#             only to post on X without it.
 #   layout    photo | stat | tip
 #   photo     file in assets/photos (photo layout only)
 #   eyebrow   small label above the headline
@@ -34,7 +33,6 @@ posts:
 
   - id: p02
     pillar: talk
-    link: false
     layout: stat
     eyebrow: Settle this
     stat: "__°F"
@@ -44,7 +42,6 @@ posts:
 
   - id: p03
     pillar: talk
-    link: false
     layout: tip
     eyebrow: This or that
     headline: Treadmill\nor 35°F and drizzle?
@@ -64,7 +61,6 @@ posts:
 
   - id: p05
     pillar: talk
-    link: false
     layout: photo
     photo: run-rain.jpg
     eyebrow: Be honest
@@ -74,7 +70,6 @@ posts:
 
   - id: p06
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Hot take
     headline: Wind is worse\nthan rain.
@@ -94,7 +89,6 @@ posts:
 
   - id: p08
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Fill in the blank
     headline: My running weather\ndealbreaker is ____.
@@ -103,7 +97,6 @@ posts:
 
   - id: p09
     pillar: tip
-    link: false
     layout: tip
     eyebrow: Cold weather tip
     headline: Dress for 15°F warmer\nthan it feels outside.
@@ -113,7 +106,6 @@ posts:
 
   - id: p10
     pillar: talk
-    link: false
     layout: photo
     photo: run-overcast.jpg
     eyebrow: Walkers too
@@ -132,7 +124,6 @@ posts:
 
   - id: p12
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Rate it
     headline: Rate today's running\nweather, 1 to 10.
@@ -152,7 +143,6 @@ posts:
 
   - id: p14
     pillar: talk
-    link: false
     layout: photo
     photo: run-snow.jpg
     eyebrow: First snow
@@ -163,7 +153,6 @@ posts:
 
   - id: p15
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Gear check
     headline: The one piece of\nwinter gear you'd keep.
@@ -181,7 +170,6 @@ posts:
 
   - id: p17
     pillar: tip
-    link: false
     layout: tip
     eyebrow: Ice
     headline: Freezing rain is\nnever worth it.
@@ -191,7 +179,6 @@ posts:
 
   - id: p18
     pillar: talk
-    link: false
     layout: photo
     photo: runner.jpg
     eyebrow: Training check-in
@@ -210,7 +197,6 @@ posts:
 
   - id: p20
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Be honest
     headline: Weather excuse you've\nused to skip a run.
@@ -230,7 +216,6 @@ posts:
 
   - id: p22
     pillar: talk
-    link: false
     layout: tip
     eyebrow: This or that
     headline: Morning dark\nor evening dark?
@@ -240,7 +225,6 @@ posts:
 
   - id: p23
     pillar: tip
-    link: false
     layout: photo
     photo: run-fog.jpg
     eyebrow: Be seen
@@ -251,7 +235,6 @@ posts:
 
   - id: p24
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Your rule
     headline: What's your\nrain rule?
@@ -270,7 +253,6 @@ posts:
 
   - id: p26
     pillar: talk
-    link: false
     layout: photo
     photo: run-clear.jpg
     eyebrow: Perfect day
@@ -290,7 +272,6 @@ posts:
 
   - id: p28
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Weekend
     headline: What's the plan\nthis weekend?
@@ -309,7 +290,6 @@ posts:
 
   - id: p30
     pillar: talk
-    link: false
     layout: tip
     eyebrow: Tell us
     headline: What should\nPuddleRunner check next?
