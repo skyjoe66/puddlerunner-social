@@ -124,7 +124,9 @@ def _first_reason(window: dict[str, Any]) -> str:
     for reason in window.get("reasons") or []:
         text = reason.get("text") if isinstance(reason, dict) else str(reason)
         if text:
-            return text.split(";")[0].rstrip(".")
+            clause = text.split(";")[0].rstrip(".")
+            # Plain wording for a social post: no forecaster jargon, no second colon after "different story:".
+            return clause.replace(", beyond civil twilight", "").replace(": ", ", ")
     return ""
 
 
