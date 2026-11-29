@@ -77,6 +77,34 @@ def _wait_ready(container_id: str, token: str, attempts: int = 20) -> None:
     raise InstagramError("Instagram took too long to process the image")
 
 
+NOT_READY_SUBCODE = 2207027  # "The media is not ready for publishing, please wait for a moment"
+
+
+def _publish_container(account_id: str, container_id: str, token: str, attempts: int = 6) -> dict[str, Any]:
+    """Publish a processed container, waiting and retrying while Instagram says it is not ready yet.
+
+    Instagram sometimes reports a container as FINISHED a few seconds before
+    media_publish will accept it.
+    """
+    for attempt in range(attempts):
+        resp = requests.post(
+            f"{GRAPH}/{account_id}/media_publish",
+            data={"creation_id": container_id, "access_token": token},
+            timeout=TIMEOUT,
+        )
+        not_ready = False
+        if resp.status_code == 400:
+            try:
+                not_ready = resp.json().get("error", {}).get("error_subcode") == NOT_READY_SUBCODE
+            except ValueError:
+                not_ready = False
+        if not_ready and attempt < attempts - 1:
+            time.sleep(10)
+            continue
+        return _check(resp, "Media publish")
+    raise InstagramError("Instagram never accepted the media for publishing")
+
+
 def publish(text: str, image: Path) -> str:
     """Post the image with its caption to Instagram and return the post URL."""
     acct = account_info()
@@ -87,10 +115,7 @@ def publish(text: str, image: Path) -> str:
         "Media container",
     )
     _wait_ready(container["id"], token)
-    media = _check(
-        requests.post(f"{GRAPH}/{acct['id']}/media_publish", data={"creation_id": container["id"], "access_token": token}, timeout=TIMEOUT),
-        "Media publish",
-    )
+    media = _publish_container(acct["id"], container["id"], token)
     link = _check(
         requests.get(f"{GRAPH}/{media['id']}", params={"fields": "permalink", "access_token": token}, timeout=TIMEOUT),
         "Permalink lookup",
