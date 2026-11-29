@@ -80,6 +80,10 @@ def main() -> int:
 
     state = load_state()
     log = state.setdefault("x", [])
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _posted_today(log):
+        # A late scheduled run must not add a second post after a manual one went out.
+        print("A post already went out to X today (Eastern time): skipping the scheduled run.")
+        return 0
     if args.post_id:
         matches = [p for p in posts if p["id"] == args.post_id]
         if not matches:
@@ -173,6 +177,18 @@ def main() -> int:
             print(f"Instagram post failed: {exc}")
             failures += 1
     return 1 if failures else 0
+
+
+def _posted_today(log: list[dict[str, Any]]) -> bool:
+    """Return True if the X log has an entry dated today in Eastern time."""
+    today = datetime.now(EASTERN).date()
+    for entry in log:
+        try:
+            if datetime.fromisoformat(entry["at"]).astimezone(EASTERN).date() == today:
+                return True
+        except (KeyError, TypeError, ValueError):
+            continue
+    return False
 
 
 def _save(state: dict[str, list[dict[str, Any]]]) -> None:
