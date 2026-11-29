@@ -16,6 +16,15 @@ on:
         description: "Optional post id to publish (for example p05). Blank picks the next one."
         type: string
         default: ""
+      city:
+        description: "Live posts only: city key (for example nyc). Blank uses the rotation."
+        type: string
+        default: ""
+      when:
+        description: "Live posts only: today, or tomorrow for an evening post"
+        type: choice
+        options: [today, tomorrow]
+        default: today
       platforms:
         description: "Platforms to post to: x,facebook,instagram (Facebook and Instagram need META_TOKEN)"
         type: string
@@ -63,6 +72,8 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           if [ -n "${{ inputs.kind }}" ]; then ARGS="$ARGS --kind ${{ inputs.kind }}"; fi
           if [ -n "${{ inputs.post_id }}" ]; then ARGS="$ARGS --post-id ${{ inputs.post_id }}"; fi
+          if [ -n "${{ inputs.city }}" ]; then ARGS="$ARGS --city ${{ inputs.city }}"; fi
+          if [ -n "${{ inputs.when }}" ]; then ARGS="$ARGS --when ${{ inputs.when }}"; fi
           if [ -n "${{ inputs.platforms }}" ]; then ARGS="$ARGS --platforms ${{ inputs.platforms }}"; fi
           python scripts/run_daily.py $ARGS
 

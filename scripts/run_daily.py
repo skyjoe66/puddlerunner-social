@@ -60,6 +60,9 @@ def main() -> int:
     parser.add_argument("--post-id", default="")
     parser.add_argument("--kind", choices=["auto", "live", "bank"], default="auto",
                         help="auto: live city post on Mon/Wed/Fri, bank post otherwise")
+    parser.add_argument("--city", default="", help="city key for a live post (for example nyc); blank uses the rotation")
+    parser.add_argument("--when", choices=["today", "tomorrow"], default="today",
+                        help="which day a live post covers; use tomorrow for evening posts")
     parser.add_argument("--platforms", default="x,facebook,instagram",
                         help="comma list of platforms to post to (facebook and instagram need META_TOKEN)")
     args = parser.parse_args()
@@ -88,10 +91,17 @@ def main() -> int:
         want_live = args.kind == "live" or (args.kind == "auto" and now_et.weekday() in LIVE_WEEKDAYS)
         post = None
         if want_live:
-            city = live.next_city(log)
             try:
-                post = live.build(city, live.fetch_plan(city), now_et.date().isoformat())
+                city = live.city_by_key(args.city) if args.city else live.next_city(log)
             except live.LiveError as exc:
+                print(exc)
+                return 1
+            try:
+                post = live.build(city, live.fetch_plan(city), now_et.date().isoformat(), args.when)
+            except live.LiveError as exc:
+                if args.city:  # a city asked for by name must not silently become a bank post
+                    print(f"Live post for {city['name']} failed: {exc}")
+                    return 1
                 print(f"Live post for {city['name']} failed, using the bank instead: {exc}")
         if post is None:
             post = next_post(posts, log)

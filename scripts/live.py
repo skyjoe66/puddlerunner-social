@@ -128,21 +128,40 @@ def _first_reason(window: dict[str, Any]) -> str:
     return ""
 
 
-def plan_link(city: dict[str, Any], post_id: str) -> str:
-    """Deep link that opens this exact plan on the site, with campaign tags."""
-    query = {"lat": city["lat"], "lon": city["lon"], "distance": DISTANCE_MILES, "pace": PACE, "mode": "today",
-             "utm_source": "x", "utm_medium": "social", "utm_campaign": "live", "utm_content": post_id}
+def plan_link(city: dict[str, Any], post_id: str, run_date: str = "") -> str:
+    """Deep link that opens this exact plan on the site, with campaign tags.
+
+    With run_date (YYYY-MM-DD) the link opens that date's plan instead of today's.
+    """
+    query = {"lat": city["lat"], "lon": city["lon"], "distance": DISTANCE_MILES, "pace": PACE,
+             "mode": "date" if run_date else "today"}
+    if run_date:
+        query["date"] = run_date
+    query.update({"utm_source": "x", "utm_medium": "social", "utm_campaign": "live", "utm_content": post_id})
     return f"{SITE}?{urlencode(query)}"
 
 
-def build(city: dict[str, Any], data: dict[str, Any], day: str) -> dict[str, Any]:
-    """Turn a plan into a post dict shaped like the ones in posts.yaml."""
+def build(city: dict[str, Any], data: dict[str, Any], day: str, when: str = "today") -> dict[str, Any]:
+    """Turn a plan into a post dict shaped like the ones in posts.yaml.
+
+    when="tomorrow" uses the plan's second day, for posts made in the evening
+    when today's start times have mostly passed. The post id and link then use
+    that day's date and the wording names the weekday.
+    """
     planner = data.get("planner") or {}
     days = planner.get("days") or []
-    if not days or not days[0].get("windows"):
-        raise LiveError("Plan has no start times for today")
-    today = days[0]
+    index = 1 if when == "tomorrow" else 0
+    if len(days) <= index or not days[index].get("windows"):
+        raise LiveError(f"Plan has no start times for {when}")
+    today = days[index]
     best = today.get("best")
+    if when == "tomorrow":
+        day = today.get("date") or day
+        weekday = today.get("label") or "tomorrow"
+        spoken, on_card, run_date = f"tomorrow ({weekday})", weekday, day
+    else:
+        spoken, on_card, run_date = "today", "today", ""
+    ask = "tomorrow" if when == "tomorrow" else "today"
     post_id = f"live-{city['key']}-{day}"
     tags = f"{city['tag']} #running"
 
@@ -157,25 +176,34 @@ def build(city: dict[str, Any], data: dict[str, Any], day: str) -> dict[str, Any
                 contrast = f"\n\nAt {_clock(worst['start'])} it's a different story: {reason[0].lower() + reason[1:]}."
         conditions = _conditions(best)
         sky_part = f", {sky}" if sky else ""
-        lead = f"Running 5 miles in {city['name']} today? Best start: {start}. {conditions}{sky_part}."
-        text = f"{lead}{contrast}\n\nWhen's your run today?"
-        short = f"{lead}\n\nWhen's your run today?"  # used if the contrast line would pass 280
-        card = {"layout": "stat", "eyebrow": "Best time to run today · 5 miles", "stat": start,
+        lead = f"Running 5 miles in {city['name']} {spoken}? Best start: {start}. {conditions}{sky_part}."
+        text = f"{lead}{contrast}\n\nWhen's your run {ask}?"
+        short = f"{lead}\n\nWhen's your run {ask}?"  # used if the contrast line would pass 280
+        card = {"layout": "stat", "eyebrow": f"Best time to run {on_card} · 5 miles", "stat": start,
                 "headline": city["name"], "body": _card_line(best, sky), "conditions": _card_tiles(best, sky)}
     else:
         least_bad = min(today["windows"], key=lambda w: w.get("score", 0))
         reason = _first_reason(least_bad) or _first_reason(today["windows"][0])
-        text = (f"Rough day to run in {city['name']}: every start time today is rated poor. "
+        text = (f"Rough day to run in {city['name']}: every start time {spoken} is rated poor. "
                 f"{reason}.\n\nTreadmill, rest day, or brave it?")
         short = text
-        card = {"layout": "stat", "eyebrow": "No good window today · 5 miles", "stat": "Rest day?",
+        card = {"layout": "stat", "eyebrow": f"No good window {on_card} · 5 miles", "stat": "Rest day?",
                 "headline": city["name"], "body": reason + ".",
                 "conditions": _card_tiles(least_bad, _sky(data, least_bad["start"]) if least_bad.get("start") else "")}
 
     return {
         "id": post_id, "pillar": "live", "theme": "teal", **card,
-        "x": text, "x_short": short, "caption": text, "tags": tags, "link_url": plan_link(city, post_id),
+        "x": text, "x_short": short, "caption": text, "tags": tags,
+        "link_url": plan_link(city, post_id, run_date),
     }
+
+
+def city_by_key(key: str) -> dict[str, Any]:
+    """Return the city with this key (for example "nyc"), or raise LiveError."""
+    for city in CITIES:
+        if city["key"] == key.strip().lower():
+            return city
+    raise LiveError(f"Unknown city '{key}'. Choose from: {', '.join(c['key'] for c in CITIES)}")
 
 
 def next_city(log: list[dict[str, Any]]) -> dict[str, Any]:
