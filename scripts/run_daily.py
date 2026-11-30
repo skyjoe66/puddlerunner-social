@@ -80,9 +80,12 @@ def main() -> int:
 
     state = load_state()
     log = state.setdefault("x", [])
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _posted_today(log):
-        # A late scheduled run must not add a second post after a manual one went out.
-        print("A post already went out to X today (Eastern time): skipping the scheduled run.")
+    automatic = not args.post_id and not args.city and "x" in wanted
+    if automatic and not args.dry_run and _posted_today(log):
+        # One automatic post per day. GitHub's schedule and the backup scheduler can both start a run;
+        # runs queue one at a time (workflow concurrency group), so the second sees the first one's log.
+        # A run that names a post (--post-id) or a city (--city) is a deliberate extra post and still goes out.
+        print("A post already went out to X today (Eastern time): skipping this run.")
         return 0
     if args.post_id:
         matches = [p for p in posts if p["id"] == args.post_id]
