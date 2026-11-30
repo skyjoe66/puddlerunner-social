@@ -32,7 +32,7 @@ on:
   # Daily at 12:07 UTC: 7:07 AM Eastern in winter, 8:07 AM during daylight saving time.
   # Not on the hour: GitHub delays or drops scheduled runs at :00 when its queue is busy.
   schedule:
-    - cron: "7 12 * * *"
+    - cron: "10 12 * * *"
 
 permissions:
   contents: write
