@@ -19,6 +19,11 @@
       "id": "live-chicago-2026-11-30",
       "at": "2026-11-30T12:52:36+00:00",
       "url": "https://x.com/PuddleRunnerApp/status/2127385307133923633"
+    },
+    {
+      "id": "p03",
+      "at": "2026-12-01T12:46:55+00:00",
+      "url": "https://x.com/PuddleRunnerApp/status/2127746264301175059"
     }
   ],
   "facebook": [
@@ -41,6 +46,11 @@
       "id": "live-chicago-2026-11-30",
       "at": "2026-11-30T12:52:36+00:00",
       "url": "https://www.facebook.com/1557904994061740_122108269605556543"
+    },
+    {
+      "id": "p03",
+      "at": "2026-12-01T12:46:55+00:00",
+      "url": "https://www.facebook.com/1557904994061740_122109135663556543"
     }
   ],
   "instagram": [
@@ -63,6 +73,11 @@
       "id": "live-chicago-2026-11-30",
       "at": "2026-11-30T12:52:36+00:00",
       "url": "https://www.instagram.com/p/DgXctqdDY0V/"
+    },
+    {
+      "id": "p03",
+      "at": "2026-12-01T12:46:55+00:00",
+      "url": "https://www.instagram.com/p/DgaA2ojjnrq/"
     }
   ]
 }
