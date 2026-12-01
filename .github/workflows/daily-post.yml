@@ -33,6 +33,9 @@ on:
   # Not on the hour: GitHub delays or drops scheduled runs at :00 when its queue is busy.
   schedule:
     - cron: "10 12 * * *"
+    # TEMPORARY TEST asked for by Joe (2026-12-01): 5:00 to 5:50 PM Eastern, every 10 minutes, to see
+    # whether GitHub's scheduler fires. These runs skip posting because today's post already went out.
+    - cron: "*/10 22 * * *"
 
 permissions:
   contents: write
