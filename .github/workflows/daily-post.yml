@@ -29,13 +29,10 @@ on:
         description: "Platforms to post to: x,facebook,instagram (Facebook and Instagram need META_TOKEN)"
         type: string
         default: "x,facebook,instagram"
-  # Daily at 12:07 UTC: 7:07 AM Eastern in winter, 8:07 AM during daylight saving time.
+  # Daily at 12:10 UTC: 7:10 AM Eastern in winter, 8:10 AM during daylight saving time.
   # Not on the hour: GitHub delays or drops scheduled runs at :00 when its queue is busy.
   schedule:
     - cron: "10 12 * * *"
-    # TEMPORARY TEST asked for by Joe (2026-12-01): 5:00 to 5:50 PM Eastern, every 10 minutes, to see
-    # whether GitHub's scheduler fires. These runs skip posting because today's post already went out.
-    - cron: "*/10 22 * * *"
 
 permissions:
   contents: write
