@@ -24,6 +24,11 @@
       "id": "p03",
       "at": "2026-12-01T12:46:55+00:00",
       "url": "https://x.com/PuddleRunnerApp/status/2127746264301175059"
+    },
+    {
+      "id": "live-la-2026-12-02",
+      "at": "2026-12-02T12:47:13+00:00",
+      "url": "https://x.com/PuddleRunnerApp/status/2128108728834789443"
     }
   ],
   "facebook": [
@@ -51,6 +56,11 @@
       "id": "p03",
       "at": "2026-12-01T12:46:55+00:00",
       "url": "https://www.facebook.com/1557904994061740_122109135663556543"
+    },
+    {
+      "id": "live-la-2026-12-02",
+      "at": "2026-12-02T12:47:13+00:00",
+      "url": "https://www.facebook.com/1557904994061740_122109738417556543"
     }
   ],
   "instagram": [
@@ -78,6 +88,11 @@
       "id": "p03",
       "at": "2026-12-01T12:46:55+00:00",
       "url": "https://www.instagram.com/p/DgaA2ojjnrq/"
+    },
+    {
+      "id": "live-la-2026-12-02",
+      "at": "2026-12-02T12:47:13+00:00",
+      "url": "https://www.instagram.com/p/DgclsFNEYcM/"
     }
   ]
 }
