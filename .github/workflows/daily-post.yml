@@ -29,8 +29,14 @@ on:
         description: "Platforms to post to: x,facebook,instagram (Facebook and Instagram need META_TOKEN)"
         type: string
         default: "x,facebook,instagram"
-  # Daily at 12:10 UTC: 7:10 AM Eastern in winter, 8:10 AM during daylight saving time.
-  # Not on the hour: GitHub delays or drops scheduled runs at :00 when its queue is busy.
+      backup:
+        description: "Backup run: GitHub's schedule has not posted 5 hours after its scheduled time"
+        type: boolean
+        default: false
+  # PRIMARY scheduler. Daily at 12:10 UTC: 7:10 AM Eastern in winter, 8:10 AM during daylight saving time.
+  # GitHub often starts scheduled runs late, sometimes by hours. That is accepted. Each day's delay is
+  # recorded in state/schedule_log.csv. A backup run starts 5 hours after this time (17:10 UTC) only if
+  # no post has gone out. If this time changes, move the backup to 5 hours after the new time.
   schedule:
     - cron: "10 12 * * *"
 
@@ -52,6 +58,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+
+      - name: Log how late GitHub's schedule started
+        if: github.event_name == 'schedule' || inputs.backup
+        run: python scripts/log_schedule.py --event ${{ github.event_name == 'schedule' && 'schedule' || 'backup' }}
 
       - name: Install dependencies
         run: |
@@ -93,6 +103,6 @@ jobs:
             git config user.name "puddlerunner-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state/
-            git commit -m "Log daily post"
+            git commit -m "Log daily run"
             git push
           fi
