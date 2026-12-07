@@ -49,6 +49,11 @@
       "id": "p06",
       "at": "2026-12-06T17:11:32+00:00",
       "url": "https://x.com/PuddleRunnerApp/status/2129624800952013106"
+    },
+    {
+      "id": "live-houston-2026-12-07",
+      "at": "2026-12-07T17:11:35+00:00",
+      "url": "https://x.com/PuddleRunnerApp/status/2129987198002835478"
     }
   ],
   "facebook": [
@@ -101,6 +106,11 @@
       "id": "p06",
       "at": "2026-12-06T17:11:32+00:00",
       "url": "https://www.facebook.com/1557904994061740_122112139293556543"
+    },
+    {
+      "id": "live-houston-2026-12-07",
+      "at": "2026-12-07T17:11:35+00:00",
+      "url": "https://www.facebook.com/1557904994061740_122112618393556543"
     }
   ],
   "instagram": [
@@ -153,6 +163,11 @@
       "id": "p06",
       "at": "2026-12-06T17:11:32+00:00",
       "url": "https://www.instagram.com/p/DgnXHh9GFYA/"
+    },
+    {
+      "id": "live-houston-2026-12-07",
+      "at": "2026-12-07T17:11:35+00:00",
+      "url": "https://www.instagram.com/p/Dgp76dlIHAt/"
     }
   ]
 }
