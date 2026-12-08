@@ -66,7 +66,11 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          python -m playwright install --with-deps chromium
+          # No --with-deps: that flag runs apt, and a slow Ubuntu package mirror stalled the Dec 8 run until
+          # it was cancelled. The runner image already has Chromium's system libraries, and the cards use
+          # the fonts bundled in assets/fonts. If a future image lacks a library, the render step fails
+          # before anything is published; put --with-deps back in that case.
+          python -m playwright install chromium
 
       - name: Check post bank
         run: python scripts/check_posts.py
