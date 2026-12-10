@@ -33,12 +33,11 @@ on:
         description: "Backup run: GitHub's schedule has not posted 5 hours after its scheduled time"
         type: boolean
         default: false
-  # PRIMARY scheduler. Daily at 12:10 UTC: 7:10 AM Eastern in winter, 8:10 AM during daylight saving time.
-  # GitHub often starts scheduled runs late, sometimes by hours. That is accepted. Each day's delay is
-  # recorded in state/schedule_log.csv. A backup run starts 5 hours after this time (17:10 UTC) only if
-  # no post has gone out. If this time changes, move the backup to 5 hours after the new time.
-  schedule:
-    - cron: "10 12 * * *"
+  # CAMPAIGN ENDED 2026-12-10 (Joe's decision): the daily schedule is removed, so nothing posts by itself.
+  # The workflow can still be run by hand. To restart daily posting, re-enable the workflow on GitHub and
+  # put these two lines back (12:10 UTC is 7:10 AM Eastern in winter):
+  #   schedule:
+  #     - cron: "10 12 * * *"
 
 permissions:
   contents: write
