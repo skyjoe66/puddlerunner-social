@@ -64,6 +64,11 @@
       "id": "live-seattle-2026-12-09",
       "at": "2026-12-09T17:11:16+00:00",
       "url": "https://x.com/PuddleRunnerApp/status/2130711895372189819"
+    },
+    {
+      "id": "p08",
+      "at": "2026-12-10T17:24:57+00:00",
+      "url": "https://x.com/PuddleRunnerApp/status/2131077726928847272"
     }
   ],
   "facebook": [
@@ -131,6 +136,11 @@
       "id": "live-seattle-2026-12-09",
       "at": "2026-12-09T17:11:16+00:00",
       "url": "https://www.facebook.com/1557904994061740_122113437285556543"
+    },
+    {
+      "id": "p08",
+      "at": "2026-12-10T17:24:57+00:00",
+      "url": "https://www.facebook.com/1557904994061740_122113862967556543"
     }
   ],
   "instagram": [
@@ -198,6 +208,11 @@
       "id": "live-seattle-2026-12-09",
       "at": "2026-12-09T17:11:16+00:00",
       "url": "https://www.instagram.com/p/DgvFeD4GImU/"
+    },
+    {
+      "id": "p08",
+      "at": "2026-12-10T17:24:57+00:00",
+      "url": "https://www.instagram.com/p/Dgxr1PVEegV/"
     }
   ]
 }
